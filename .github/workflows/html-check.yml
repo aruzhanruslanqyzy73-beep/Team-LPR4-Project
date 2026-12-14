@@ -1,0 +1,33 @@
+
+name: HTML Check
+
+on:
+  push:
+    branches:
+      - main
+      - issue-1-add-team-members
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate-html:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check HTML files
+        run: |
+          echo "HTML файлдары тексерілуде..."
+
+          if find . -name "*.html" \
+            -not -path "./.git/*" | grep -q .; then
+            echo "HTML файлдары табылды."
+          else
+            echo "HTML файлдары табылмады!"
+            exit 1
+          fi
+
+          echo "HTML файлдарын тексеру сәтті аяқталды!"
