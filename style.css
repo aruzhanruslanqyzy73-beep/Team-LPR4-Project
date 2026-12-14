@@ -3,3 +3,69 @@ body {
     background-color: #f5f0ff;
     color: #333333;
 }
+
+.team-section {
+    padding: 60px 20px;
+    text-align: center;
+    background: #f5f0ea;
+}
+
+.team-section h2 {
+    font-size: 32px;
+    color: #302820;
+    margin-bottom: 10px;
+}
+
+.team-description {
+    color: #777;
+    margin-bottom: 35px;
+}
+
+.team-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.team-card {
+    background: white;
+    width: 250px;
+    padding: 30px 20px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    transition: transform 0.3s;
+}
+
+.team-card:hover {
+    transform: translateY(-8px);
+}
+
+.team-avatar {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: #c87550;
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+}
+
+.team-card h3 {
+    color: #302820;
+    margin-bottom: 8px;
+}
+
+.team-card p {
+    color: #c87550;
+    font-weight: bold;
+}
+
+.team-card span {
+    color: #777;
+    font-size: 14px;
+}
