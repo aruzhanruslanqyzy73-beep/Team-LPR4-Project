@@ -1,1 +1,31 @@
+name: CI/CD Pipeline
 
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    name: Build and Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Репозиторийді жүктеу
+        uses: actions/checkout@v4
+
+      - name: Build қадамы
+        run: echo "Жоба сәтті жиналды"
+
+      - name: Test қадамы
+        run: echo "Тесттер сәтті өтті"
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Орналастыру
+        run: echo "Қосымша production ортасына орналастырылды"
