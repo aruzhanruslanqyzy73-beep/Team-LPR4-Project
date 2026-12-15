@@ -1,0 +1,425 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spider-Man | COMICVERSE</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #090812;
+            color: white;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* HEADER */
+
+        header {
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ffffff15;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: #a78bfa;
+        }
+
+        .back-link {
+            color: #aaa5bb;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .back-link:hover {
+            color: #a78bfa;
+        }
+
+        /* MAIN SECTION */
+
+        .container {
+            max-width: 1150px;
+            margin: 70px auto;
+            padding: 0 25px;
+        }
+
+        .hero-card {
+            background: #141221;
+            border: 1px solid #a78bfa35;
+            border-radius: 20px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            box-shadow: 0 20px 70px #00000050;
+            animation: appear 0.8s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* IMAGE */
+
+        .image-section {
+            position: relative;
+            min-height: 550px;
+            overflow: hidden;
+        }
+
+        .image-section img {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .image-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to top,
+                #090812 0%,
+                transparent 65%
+            );
+        }
+
+        .image-label {
+            position: absolute;
+            bottom: 25px;
+            left: 25px;
+            background: #a78bfa;
+            color: #090812;
+            padding: 10px 16px;
+            border-radius: 5px;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        /* INFORMATION */
+
+        .info-section {
+            padding: 55px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .universe {
+            color: #a78bfa;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+
+        h1 {
+            font-size: clamp(38px, 5vw, 60px);
+            font-weight: 900;
+            letter-spacing: -3px;
+            margin: 18px 0;
+        }
+
+        h1 span {
+            color: #a78bfa;
+        }
+
+        .subtitle {
+            color: #aaa5bb;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .divider {
+            width: 60px;
+            height: 3px;
+            background: #a78bfa;
+            margin-bottom: 28px;
+        }
+
+        h2 {
+            font-size: 19px;
+            margin-bottom: 18px;
+        }
+
+        .description {
+            color: #c1bdce;
+            font-size: 13px;
+            line-height: 2;
+            margin-bottom: 16px;
+        }
+
+        /* CHARACTER DETAILS */
+
+        .details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 20px 0 30px;
+        }
+
+        .detail-box {
+            background: #201c32;
+            padding: 16px;
+            border-radius: 9px;
+            border: 1px solid #ffffff10;
+        }
+
+        .detail-box small {
+            display: block;
+            color: #a78bfa;
+            font-size: 10px;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .detail-box strong {
+            font-size: 13px;
+        }
+
+        /* BUTTON */
+
+        .button {
+            display: inline-block;
+            width: fit-content;
+            background: #a78bfa;
+            color: #090812;
+            padding: 15px 23px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 900;
+            transition: .3s;
+        }
+
+        .button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px #a78bfa55;
+        }
+
+        /* QUOTE */
+
+        .quote {
+            margin-top: 35px;
+            padding: 22px;
+            border-left: 3px solid #a78bfa;
+            background: #ffffff06;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .quote p {
+            color: #d1c9e8;
+            font-size: 13px;
+            font-style: italic;
+            line-height: 1.8;
+        }
+
+        .quote span {
+            display: block;
+            color: #a78bfa;
+            font-size: 11px;
+            margin-top: 10px;
+            font-weight: 700;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 30px 8%;
+            border-top: 1px solid #ffffff15;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #aaa5bb;
+            font-size: 11px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 800px) {
+            .hero-card {
+                grid-template-columns: 1fr;
+            }
+
+            .image-section {
+                min-height: 400px;
+            }
+
+            .info-section {
+                padding: 35px 25px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            header {
+                padding: 20px;
+            }
+
+            .container {
+                margin: 35px auto;
+                padding: 0 15px;
+            }
+
+            .image-section {
+                min-height: 320px;
+            }
+
+            h1 {
+                font-size: 40px;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo">
+            COMIC<span>VERSE</span>
+        </a>
+
+        <a href="index.html" class="back-link">
+            ← Back to Universe
+        </a>
+    </header>
+
+    <main class="container">
+
+        <div class="hero-card">
+
+            <div class="image-section">
+                <img
+                    src="https://upload.wikimedia.org/wikipedia/en/0/0c/Spiderman50.jpg"
+                    alt="Spider-Man comic cover">
+
+                <div class="image-overlay"></div>
+
+                <div class="image-label">
+                    MARVEL SUPERHERO
+                </div>
+            </div>
+
+            <div class="info-section">
+
+                <span class="universe">MARVEL UNIVERSE / CHARACTER 001</span>
+
+                <h1>SPIDER<span>-MAN</span></h1>
+
+                <p class="subtitle">
+                    Your Friendly Neighborhood Superhero
+                </p>
+
+                <div class="divider"></div>
+
+                <h2>Менің сүйікті суперқаһарманым</h2>
+
+                <p class="description">
+                    Spider-Man — Marvel комикстерінің ең танымал
+                    суперқаһармандарының бірі. Оның шын есімі —
+                    Питер Паркер. Ол қарапайым мектеп оқушысы
+                    болғанымен, ерекше қабілеттерге ие.
+                </p>
+
+                <p class="description">
+                    Питер өрмекші сияқты қабырғаға өрмелей алады,
+                    арнайы тор жібереді және қауіп-қатерді алдын
+                    ала сезе алады. Ол өзінің күштерін адамдарға
+                    көмектесу үшін пайдаланады.
+                </p>
+
+                <p class="description">
+                    Маған Spider-Man ұнайды, себебі ол батыл,
+                    мейірімді және ешқашан берілмейді. Ол өзінің
+                    ерекше күштеріне қарамастан, қарапайым
+                    адам болып қала береді.
+                </p>
+
+                <div class="details">
+
+                    <div class="detail-box">
+                        <small>REAL NAME</small>
+                        <strong>Peter Parker</strong>
+                    </div>
+
+                    <div class="detail-box">
+                        <small>UNIVERSE</small>
+                        <strong>Marvel</strong>
+                    </div>
+
+                    <div class="detail-box">
+                        <small>SUPERPOWER</small>
+                        <strong>Spider-Sense</strong>
+                    </div>
+
+                    <div class="detail-box">
+                        <small>OCCUPATION</small>
+                        <strong>Photographer</strong>
+                    </div>
+
+                </div>
+
+                <a href="index.html" class="button">
+                    ← BACK TO ALL HEROES
+                </a>
+
+                <div class="quote">
+                    <p>
+                        "With great power comes great responsibility."
+                    </p>
+                    <span>— SPIDER-MAN</span>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <a href="index.html" class="logo">
+            COMIC<span>VERSE</span>
+        </a>
+
+        <p>© 2026 COMICVERSE | Created by Alua</p>
+    </footer>
+
+</body>
+</html>
